@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Alguém Especial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;600&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #fff5f7; }
+        .font-romantic { font-family: 'Dancing Script', cursive; }
+        .heart { position: fixed; color: #ff4d4d; animation: float 6s linear infinite; z-index: -1; pointer-events: none; }
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        .glass-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); }
+    </style>
+</head>
+<body class="text-gray-800 overflow-x-hidden">
+
+    <div id="hearts-container"></div>
+
+    <main class="min-h-screen flex flex-col items-center justify-center p-4 md:p-8 text-center">
+        <div class="max-w-xl glass-card p-8 rounded-[2rem] shadow-2xl border border-pink-100">
+            
+            <h1 class="text-5xl md:text-6xl font-romantic text-pink-600 mb-6">
+                Feliz Aniversário!
+            </h1>
+            
+            <div class="relative inline-block mb-8">
+                <div class="absolute inset-0 bg-pink-300 rounded-full blur-lg opacity-40 animate-pulse"></div>
+                <img src="EuEaFofa.JPG" alt="Nós" class="relative w-48 h-48 md:w-56 md:h-56 object-cover rounded-full border-4 border-white shadow-md">
+            </div>
+
+            <div class="space-y-5 text-lg leading-relaxed text-gray-700">
+                <p>
+                    Você foi a primeira pessoa que me fez amar alguém de verdade e hoje te desejo tudo de melhor. 
+                    Você é uma mulher <strong>única e especial</strong>.
+                </p>
+                <p>
+                    Te admiro por tudo o que você faz, pelo quanto é esforçada e dedicada. Te amo por inteira!
+                </p>
+                <div class="bg-pink-50 p-4 rounded-2xl italic border-l-4 border-pink-400">
+                    "A única certeza que tenho é que nunca vou me arrepender de ter te mandado: 
+                    <strong>'Nossa, como você mudou'</strong>... porque você não só mudou, você melhorou. Te adoro!"
+                </div>
+            </div>
+
+            <div class="mt-10 p-6 bg-gradient-to-r from-pink-100 to-red-50 rounded-2xl shadow-inner">
+                <p class="text-xs uppercase tracking-[0.2em] text-pink-500 font-bold mb-2">Desde aquele 30 de julho</p>
+                <div id="timer" class="text-2xl font-bold text-pink-700"></div>
+                <p class="text-xs text-pink-400 mt-1">de conexões e recomeços</p>
+            </div>
+
+        </div>
+
+        <footer class="mt-8 text-pink-400 text-sm font-light">
+            Feito com ❤️ especialmente para você
+        </footer>
+    </main>
+
+    <script>
+        // Gerador de corações flutuantes
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+        setInterval(createHeart, 400);
+
+        // Lógica do Contador (Data de referência: 30/07/2025)
+        const startDate = new Date("2025-07-30T00:00:00");
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            
+            document.getElementById('timer').innerHTML = 
+                `${days}d ${hours}h ${mins}m`;
+        }
+        
+        setInterval(updateTimer, 60000); // Atualiza a cada minuto
+        updateTimer();
+    </script>
+</body>
+</html>
